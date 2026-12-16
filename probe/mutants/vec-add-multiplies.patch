@@ -1,0 +1,11 @@
+--- a/Vec.bend	2026-12-15 19:13:44.568799238 -0600
++++ b/Vec.bend	2026-12-15 19:13:44.570799256 -0600
+@@ -196,7 +196,7 @@
+     case 1n+p:
+       match u w:
+         case VCon{a, t} VCon{b, s}:
+-          VCon{R.cr.add(~C, ~r, a, b), v.add(~C, ~r, p, t, s)}
++          VCon{R.cr.mul(~C, ~r, a, b), v.add(~C, ~r, p, t, s)}
+ 
+ # Agda's zipWith _*_
+ def v.mul(~C: Data, ~r: R.CRing<C>, n: Nat, u: Vec(C, n), w: Vec(C, n)) -> Vec(C, n):

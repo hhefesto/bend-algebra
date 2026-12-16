@@ -233,6 +233,64 @@ def cr.neg_add(~C: Kind(&2), ~r: CRing<C>, +a: C, +b: C) -> {cr.neg(~C, ~r, cr.a
               cr.add_idl(~C, ~r, na)))),
         cr.neg_invr(~C, ~r, a)))))
 
+# - a + (a + b) = b
+def cr.neg_cancel_l(~C: Kind(&2), ~r: CRing<C>, +a: C, +b: C) -> {cr.add(~C, ~r, cr.neg(~C, ~r, a), cr.add(~C, ~r, a, b)) == b : C}:
+  +na = cr.neg(~C, ~r, a)
+  %cr.add_idl(~C, ~r, b) : {cr.add(~C, ~r, na, cr.add(~C, ~r, a, b)) == _ : C}
+  %cr.neg_invl(~C, ~r, a) : {cr.add(~C, ~r, na, cr.add(~C, ~r, a, b)) == cr.add(~C, ~r, _, b) : C}
+  Equal.sym(C, cr.add(~C, ~r, cr.add(~C, ~r, na, a), b), cr.add(~C, ~r, na, cr.add(~C, ~r, a, b)), cr.add_assoc(~C, ~r, na, a, b))
+
+# (- a) (- a) = a a
+def cr.neg_sq(~C: Kind(&2), ~r: CRing<C>, +a: C) -> {cr.mul(~C, ~r, cr.neg(~C, ~r, a), cr.neg(~C, ~r, a)) == cr.mul(~C, ~r, a, a) : C}:
+  +na = cr.neg(~C, ~r, a)
+  %cr.neg_invol(~C, ~r, cr.mul(~C, ~r, a, a)) : {cr.mul(~C, ~r, na, na) == _ : C}
+  %cr.neg_mul_r(~C, ~r, a, a) : {cr.mul(~C, ~r, na, na) == cr.neg(~C, ~r, _) : C}
+  cr.neg_mul_l(~C, ~r, a, na)
+
+# congruence of + in both arguments
+def cr.add_cong(~C: Kind(&2), ~r: CRing<C>, -a: C, -b: C, -c: C, -d: C, e: {a == b : C}, k: {c == d : C}) -> {cr.add(~C, ~r, a, c) == cr.add(~C, ~r, b, d) : C}:
+  %e : {cr.add(~C, ~r, a, c) == cr.add(~C, ~r, _, d) : C}
+  %k : {cr.add(~C, ~r, a, c) == cr.add(~C, ~r, a, _) : C}
+  {==}
+
+# congruence of * in both arguments
+def cr.mul_cong(~C: Kind(&2), ~r: CRing<C>, -a: C, -b: C, -c: C, -d: C, e: {a == b : C}, k: {c == d : C}) -> {cr.mul(~C, ~r, a, c) == cr.mul(~C, ~r, b, d) : C}:
+  %e : {cr.mul(~C, ~r, a, c) == cr.mul(~C, ~r, _, d) : C}
+  %k : {cr.mul(~C, ~r, a, c) == cr.mul(~C, ~r, a, _) : C}
+  {==}
+
+# (a + b) + (c + d) = (a + c) + (b + d)
+def cr.add_ex(~C: Kind(&2), ~r: CRing<C>, +a: C, +b: C, +c: C, +d: C) -> {cr.add(~C, ~r, cr.add(~C, ~r, a, b), cr.add(~C, ~r, c, d)) == cr.add(~C, ~r, cr.add(~C, ~r, a, c), cr.add(~C, ~r, b, d)) : C}:
+  +bd = cr.add(~C, ~r, b, d)
+  +cd = cr.add(~C, ~r, c, d)
+  %Equal.sym(C, cr.add(~C, ~r, cr.add(~C, ~r, a, c), bd), cr.add(~C, ~r, a, cr.add(~C, ~r, c, bd)), cr.add_assoc(~C, ~r, a, c, bd)) : {cr.add(~C, ~r, cr.add(~C, ~r, a, b), cd) == _ : C}
+  %Equal.sym(C, cr.add(~C, ~r, cr.add(~C, ~r, a, b), cd), cr.add(~C, ~r, a, cr.add(~C, ~r, b, cd)), cr.add_assoc(~C, ~r, a, b, cd)) : {_ == cr.add(~C, ~r, a, cr.add(~C, ~r, c, bd)) : C}
+  %cr.add_assoc(~C, ~r, c, b, d) : {cr.add(~C, ~r, a, cr.add(~C, ~r, b, cd)) == cr.add(~C, ~r, a, _) : C}
+  %cr.add_comm(~C, ~r, b, c) : {cr.add(~C, ~r, a, cr.add(~C, ~r, b, cd)) == cr.add(~C, ~r, a, cr.add(~C, ~r, _, d)) : C}
+  %cr.add_assoc(~C, ~r, b, c, d) : {cr.add(~C, ~r, a, _) == cr.add(~C, ~r, a, cr.add(~C, ~r, cr.add(~C, ~r, b, c), d)) : C}
+  {==}
+
+# a ((c b) e) = c (a (b e)): Matrix's shuffle
+def cr.mul_shuffle(~C: Kind(&2), ~r: CRing<C>, +c: C, +a: C, +b: C, +e: C) -> {cr.mul(~C, ~r, a, cr.mul(~C, ~r, cr.mul(~C, ~r, c, b), e)) == cr.mul(~C, ~r, c, cr.mul(~C, ~r, a, cr.mul(~C, ~r, b, e))) : C}:
+  +be = cr.mul(~C, ~r, b, e)
+  %cr.mul_assoc(~C, ~r, c, a, be) : {cr.mul(~C, ~r, a, cr.mul(~C, ~r, cr.mul(~C, ~r, c, b), e)) == _ : C}
+  %cr.mul_comm(~C, ~r, a, c) : {cr.mul(~C, ~r, a, cr.mul(~C, ~r, cr.mul(~C, ~r, c, b), e)) == cr.mul(~C, ~r, _, be) : C}
+  %Equal.sym(C, cr.mul(~C, ~r, cr.mul(~C, ~r, a, c), be), cr.mul(~C, ~r, a, cr.mul(~C, ~r, c, be)), cr.mul_assoc(~C, ~r, a, c, be)) : {cr.mul(~C, ~r, a, cr.mul(~C, ~r, cr.mul(~C, ~r, c, b), e)) == _ : C}
+  %cr.mul_assoc(~C, ~r, c, b, e) : {cr.mul(~C, ~r, a, cr.mul(~C, ~r, cr.mul(~C, ~r, c, b), e)) == cr.mul(~C, ~r, a, _) : C}
+  {==}
+
+# a (b c) = b (a c)
+def cr.mul_swap(~C: Kind(&2), ~r: CRing<C>, +a: C, +b: C, +c: C) -> {cr.mul(~C, ~r, a, cr.mul(~C, ~r, b, c)) == cr.mul(~C, ~r, b, cr.mul(~C, ~r, a, c)) : C}:
+  %cr.mul_assoc(~C, ~r, b, a, c) : {cr.mul(~C, ~r, a, cr.mul(~C, ~r, b, c)) == _ : C}
+  %cr.mul_comm(~C, ~r, a, b) : {cr.mul(~C, ~r, a, cr.mul(~C, ~r, b, c)) == cr.mul(~C, ~r, _, c) : C}
+  Equal.sym(C, cr.mul(~C, ~r, cr.mul(~C, ~r, a, b), c), cr.mul(~C, ~r, a, cr.mul(~C, ~r, b, c)), cr.mul_assoc(~C, ~r, a, b, c))
+
+# a + (b + c) = b + (a + c)
+def cr.add_swap(~C: Kind(&2), ~r: CRing<C>, +a: C, +b: C, +c: C) -> {cr.add(~C, ~r, a, cr.add(~C, ~r, b, c)) == cr.add(~C, ~r, b, cr.add(~C, ~r, a, c)) : C}:
+  %cr.add_assoc(~C, ~r, b, a, c) : {cr.add(~C, ~r, a, cr.add(~C, ~r, b, c)) == _ : C}
+  %cr.add_comm(~C, ~r, a, b) : {cr.add(~C, ~r, a, cr.add(~C, ~r, b, c)) == cr.add(~C, ~r, _, c) : C}
+  Equal.sym(C, cr.add(~C, ~r, cr.add(~C, ~r, a, b), c), cr.add(~C, ~r, a, cr.add(~C, ~r, b, c)), cr.add_assoc(~C, ~r, a, b, c))
+
 # the one element is every element
 def model.unit(+a: Unit) -> {Unit{} == a : Unit}:
   match a:
@@ -314,6 +372,30 @@ def model.neg_mul_r(+a: Unit, +b: Unit) -> {cr.mul(~Unit, ~model.ring(), a, cr.n
 
 def model.neg_add(+a: Unit, +b: Unit) -> {cr.neg(~Unit, ~model.ring(), cr.add(~Unit, ~model.ring(), a, b)) == cr.add(~Unit, ~model.ring(), cr.neg(~Unit, ~model.ring(), b), cr.neg(~Unit, ~model.ring(), a)) : Unit}:
   cr.neg_add(~Unit, ~model.ring(), a, b)
+
+def model.neg_cancel_l(+a: Unit, +b: Unit) -> {cr.add(~Unit, ~model.ring(), cr.neg(~Unit, ~model.ring(), a), cr.add(~Unit, ~model.ring(), a, b)) == b : Unit}:
+  cr.neg_cancel_l(~Unit, ~model.ring(), a, b)
+
+def model.neg_sq(+a: Unit) -> {cr.mul(~Unit, ~model.ring(), cr.neg(~Unit, ~model.ring(), a), cr.neg(~Unit, ~model.ring(), a)) == cr.mul(~Unit, ~model.ring(), a, a) : Unit}:
+  cr.neg_sq(~Unit, ~model.ring(), a)
+
+def model.add_ex(+a: Unit, +b: Unit, +c: Unit, +d: Unit) -> {cr.add(~Unit, ~model.ring(), cr.add(~Unit, ~model.ring(), a, b), cr.add(~Unit, ~model.ring(), c, d)) == cr.add(~Unit, ~model.ring(), cr.add(~Unit, ~model.ring(), a, c), cr.add(~Unit, ~model.ring(), b, d)) : Unit}:
+  cr.add_ex(~Unit, ~model.ring(), a, b, c, d)
+
+def model.mul_shuffle(+c: Unit, +a: Unit, +b: Unit, +e: Unit) -> {cr.mul(~Unit, ~model.ring(), a, cr.mul(~Unit, ~model.ring(), cr.mul(~Unit, ~model.ring(), c, b), e)) == cr.mul(~Unit, ~model.ring(), c, cr.mul(~Unit, ~model.ring(), a, cr.mul(~Unit, ~model.ring(), b, e))) : Unit}:
+  cr.mul_shuffle(~Unit, ~model.ring(), c, a, b, e)
+
+def model.add_cong(-a: Unit, -b: Unit, -c: Unit, -d: Unit, e: {a == b : Unit}, k: {c == d : Unit}) -> {cr.add(~Unit, ~model.ring(), a, c) == cr.add(~Unit, ~model.ring(), b, d) : Unit}:
+  cr.add_cong(~Unit, ~model.ring(), a, b, c, d, e, k)
+
+def model.mul_cong(-a: Unit, -b: Unit, -c: Unit, -d: Unit, e: {a == b : Unit}, k: {c == d : Unit}) -> {cr.mul(~Unit, ~model.ring(), a, c) == cr.mul(~Unit, ~model.ring(), b, d) : Unit}:
+  cr.mul_cong(~Unit, ~model.ring(), a, b, c, d, e, k)
+
+def model.mul_swap(+a: Unit, +b: Unit, +c: Unit) -> {cr.mul(~Unit, ~model.ring(), a, cr.mul(~Unit, ~model.ring(), b, c)) == cr.mul(~Unit, ~model.ring(), b, cr.mul(~Unit, ~model.ring(), a, c)) : Unit}:
+  cr.mul_swap(~Unit, ~model.ring(), a, b, c)
+
+def model.add_swap(+a: Unit, +b: Unit, +c: Unit) -> {cr.add(~Unit, ~model.ring(), a, cr.add(~Unit, ~model.ring(), b, c)) == cr.add(~Unit, ~model.ring(), b, cr.add(~Unit, ~model.ring(), a, c)) : Unit}:
+  cr.add_swap(~Unit, ~model.ring(), a, b, c)
 
 def main() -> List<Unit>:
   model.ops()

@@ -1,0 +1,11 @@
+--- a/Semiring.bend	2026-12-15 19:13:44.674341468 -0600
++++ b/Semiring.bend	2026-12-15 19:13:44.675800216 -0600
+@@ -141,7 +141,7 @@
+     sr.mul_comm(~C, ~s, a, sr.zero(~C, ~s)), sr.mul_zerol(~C, ~s, a))
+ 
+ # (b + c) a = b a + c a
+-def sr.distr(~C: Kind(&2), ~s: CSemiring<C>, +a: C, +b: C, +c: C) -> {sr.mul(~C, ~s, sr.add(~C, ~s, b, c), a) == sr.add(~C, ~s, sr.mul(~C, ~s, b, a), sr.mul(~C, ~s, c, a)) : C}:
++def sr.distr(~C: Kind(&2), ~s: CSemiring<C>, +a: C, +b: C, +c: C) -> {sr.mul(~C, ~s, sr.add(~C, ~s, b, c), a) == sr.mul(~C, ~s, sr.mul(~C, ~s, b, a), sr.mul(~C, ~s, c, a)) : C}:
+   %sr.mul_comm(~C, ~s, a, c) : {sr.mul(~C, ~s, sr.add(~C, ~s, b, c), a) == sr.add(~C, ~s, sr.mul(~C, ~s, b, a), _) : C}
+   %sr.mul_comm(~C, ~s, a, b) : {sr.mul(~C, ~s, sr.add(~C, ~s, b, c), a) == sr.add(~C, ~s, _, sr.mul(~C, ~s, a, c)) : C}
+   %sr.distl(~C, ~s, a, b, c) : {sr.mul(~C, ~s, sr.add(~C, ~s, b, c), a) == _ : C}

@@ -1,0 +1,11 @@
+--- a/Order.bend	2026-12-15 19:13:44.639597627 -0600
++++ b/Order.bend	2026-12-15 19:13:44.640799896 -0600
+@@ -123,7 +123,7 @@
+   co.add_cancel_l(~C, ~r, ~o, z, u, v, co.swap_le(~C, ~r, ~o, z, u, v, h))
+ 
+ # neg-≥0: x <= 0 gives 0 <= - x
+-def co.neg_nonneg(~C: Kind(&2), ~r: R.CRing<C>, ~o: COrd<C, r>, +x: C, h: co.le(~C, ~r, ~o, x, R.cr.zero(~C, ~r))) -> co.le(~C, ~r, ~o, R.cr.zero(~C, ~r), R.cr.neg(~C, ~r, x)):
++def co.neg_nonneg(~C: Kind(&2), ~r: R.CRing<C>, ~o: COrd<C, r>, +x: C, h: co.le(~C, ~r, ~o, x, R.cr.zero(~C, ~r))) -> co.le(~C, ~r, ~o, R.cr.neg(~C, ~r, x), R.cr.zero(~C, ~r)):
+   +nx = R.cr.neg(~C, ~r, x)
+   +z = R.cr.zero(~C, ~r)
+   %R.cr.neg_invr(~C, ~r, x) : co.le(~C, ~r, ~o, _, nx)

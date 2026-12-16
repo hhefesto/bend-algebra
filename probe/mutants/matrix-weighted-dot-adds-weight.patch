@@ -1,0 +1,11 @@
+--- a/Matrix.bend	2026-12-15 19:13:44.604365737 -0600
++++ b/Matrix.bend	2026-12-15 19:13:44.605799576 -0600
+@@ -28,7 +28,7 @@
+ 
+ # Agda's ⟨ u , v ⟩[ w ] = sum (λ i → w i * (u i * v i))
+ def mx.dotw(~C: Data, ~r: R.CRing<C>, +n: Nat, u: V.Vec(C, n), w: V.Vec(C, n), z: V.Vec(C, n)) -> C:
+-  V.v.sum(~C, ~r, n, V.v.mul(~C, ~r, n, z, V.v.mul(~C, ~r, n, u, w)))
++  V.v.sum(~C, ~r, n, V.v.add(~C, ~r, n, z, V.v.mul(~C, ~r, n, u, w)))
+ 
+ # pointwise facts, one induction each
+ 

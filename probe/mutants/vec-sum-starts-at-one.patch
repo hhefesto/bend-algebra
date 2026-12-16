@@ -1,0 +1,11 @@
+--- a/Vec.bend	2026-12-15 19:13:44.553176828 -0600
++++ b/Vec.bend	2026-12-15 19:13:44.554799110 -0600
+@@ -101,7 +101,7 @@
+ def v.sum(~C: Data, ~r: R.CRing<C>, n: Nat, u: Vec(C, n)) -> C:
+   match n:
+     case 0n:
+-      R.cr.zero(~C, ~r)
++      R.cr.one(~C, ~r)
+     case 1n+p:
+       match u:
+         case VCon{a, t}:

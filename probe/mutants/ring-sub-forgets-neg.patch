@@ -1,0 +1,11 @@
+--- a/Ring.bend	2026-12-15 19:13:44.690112195 -0600
++++ b/Ring.bend	2026-12-15 19:13:44.691800362 -0600
+@@ -111,7 +111,7 @@
+ 
+ # x - y = x + (- y)
+ def cr.sub(~C: Kind(&2), ~r: CRing<C>, a: C, b: C) -> C:
+-  cr.add(~C, ~r, a, cr.neg(~C, ~r, b))
++  cr.add(~C, ~r, a, b)
+ 
+ # the axioms, at the templates
+ 

@@ -1,0 +1,11 @@
+--- a/Matrix.bend	2026-12-15 19:13:44.585031343 -0600
++++ b/Matrix.bend	2026-12-15 19:13:44.586799403 -0600
+@@ -590,7 +590,7 @@
+     case 0n:
+       V.VNil{}
+     case 1n+p:
+-      V.VCon{V.VCon{R.cr.one(~C, ~r), mx.zv(~C, ~r, p)}, mx.pad(~C, ~r, p, p, mx.id(~C, ~r, p))}
++      V.VCon{V.VCon{R.cr.zero(~C, ~r), mx.zv(~C, ~r, p)}, mx.pad(~C, ~r, p, p, mx.id(~C, ~r, p))}
+ 
+ # Agda's δ i j: the entries of I
+ def mx.delta(~C: Data, ~r: R.CRing<C>, +n: Nat, i: V.Fin(n), j: V.Fin(n)) -> C:

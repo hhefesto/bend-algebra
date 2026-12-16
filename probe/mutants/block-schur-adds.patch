@@ -1,0 +1,11 @@
+--- a/Block.bend	2026-12-15 19:13:44.622517903 -0600
++++ b/Block.bend	2026-12-15 19:13:44.623799741 -0600
+@@ -785,7 +785,7 @@
+ 
+ # Agda's schur M D⁻¹ = pp M -ᴹ pq M ·ᴹ inv D⁻¹ ·ᴹ qp M
+ def bk.schur(~C: Data, ~r: R.CRing<C>, +a: Nat, +b: Nat, +M: X.mx.Mat(C, Nat.add(a, b), Nat.add(a, b)), dinv: X.mx.Inverse(~C, ~r, b, bk.qq(~C, a, b, M))) -> X.mx.Mat(C, a, a):
+-  X.mx.msub(~C, ~r, a, a, bk.pp(~C, a, b, M), X.mx.mmul(~C, ~r, a, b, a, X.mx.mmul(~C, ~r, a, b, b, bk.pq(~C, a, b, M), X.mx.inv(~C, ~r, b, bk.qq(~C, a, b, M), dinv)), bk.qp(~C, a, b, M)))
++  X.mx.madd(~C, ~r, a, a, bk.pp(~C, a, b, M), X.mx.mmul(~C, ~r, a, b, a, X.mx.mmul(~C, ~r, a, b, b, bk.pq(~C, a, b, M), X.mx.inv(~C, ~r, b, bk.qq(~C, a, b, M), dinv)), bk.qp(~C, a, b, M)))
+ 
+ # Agda's schurInverse M D⁻¹ S⁻¹
+ def bk.schur_inverse(~C: Data, ~r: R.CRing<C>, +a: Nat, +b: Nat, +M: X.mx.Mat(C, Nat.add(a, b), Nat.add(a, b)), +dinv: X.mx.Inverse(~C, ~r, b, bk.qq(~C, a, b, M)), sinv: X.mx.Inverse(~C, ~r, a, bk.schur(~C, ~r, a, b, M, dinv))) -> X.mx.Mat(C, Nat.add(a, b), Nat.add(a, b)):

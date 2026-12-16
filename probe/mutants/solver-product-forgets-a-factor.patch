@@ -1,0 +1,11 @@
+--- a/Solver.bend	2026-12-15 19:14:12.397144011 -0600
++++ b/Solver.bend	2026-12-15 19:14:12.398052821 -0600
+@@ -115,7 +115,7 @@
+     case PZero{}:
+       PZero{}
+     case PCon{x, t}:
+-      PCon{sv.appM(m, x), sv.mulMP(m, t)}
++      PCon{x, sv.mulMP(m, t)}
+ 
+ def sv.mulP(p: Poly, +q: Poly) -> Poly:
+   match p:
