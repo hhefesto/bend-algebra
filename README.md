@@ -57,7 +57,8 @@ twice). Lemmas: Scalar's `sum-++` (`v.sum_app`),
 `∑-distrib-+`, `*-distribˡ-sum` (`v.mul_distrib_sum`); the vector group and
 scaling laws (`v.add_* v.neg_* v.scale_*`); entries of each operation
 (`v.at_rep v.at_add v.at_mul v.at_scale v.at_neg`, and `v.at_set_same`,
-`v.at_set_other`: Agda's `updateAt-updates`, `updateAt-minimal`).
+`v.at_set_other`: Agda's `updateAt-updates`, `updateAt-minimal`; `v.at_sel`,
+`(b ∘ J) i = b (J i)`, and `v.at_fsmap`, `(suc ∘ J) j = suc (J j)`).
 
 ## Order.bend
 
@@ -163,17 +164,18 @@ source (its `packages.default`) there. From the Bend hub, see below.
 
 ## From the Bend hub
 
-Published as `hhefesto-algebra@1.1.0.0` (`0x9a5e0fe14565e4c7494b0375f07366df`,
+Published as `hhefesto-algebra@1.2.0.0` (`0x0844eac98651ff4f1b20d796422eea66`,
 public and permanent, MIT; 2026-12-15), the package `nix build .#hub` makes
 (`checks.hub` checks it alone, under --verdict):
 
 ```python
-import hhefesto-algebra@1.1.0.0/Matrix.bend as X
+import hhefesto-algebra@1.2.0.0/Matrix.bend as X
 ```
 
 Every module is in it at the path it has here (`hub/Package.bend`, its
-entry, imports them all). Version 1.0.0.0 (`0x8ce333c26df419cdb6de6d46ff894582`)
-has no `v.set`. Fetched from the hub into an empty `BEND_LIB`, it
+entry, imports them all). Version 1.1.0.0 (`0x9a5e0fe14565e4c7494b0375f07366df`)
+has no `v.at_sel` or `v.at_fsmap`; 1.0.0.0 (`0x8ce333c26df419cdb6de6d46ff894582`)
+no `v.set`. Fetched from the hub into an empty `BEND_LIB`, it
 checks under Bend 2.0.39. To publish a new version, in a writable copy of
 `nix build .#hub`: `bend Package.bend --publish hhefesto-algebra@VERSION`
 (after `bend login`).
