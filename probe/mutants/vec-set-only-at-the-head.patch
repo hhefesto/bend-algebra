@@ -1,0 +1,11 @@
+--- a/Vec.bend	2026-12-15 19:24:05.114666022 -0600
++++ b/Vec.bend	2026-12-15 19:24:05.116234942 -0600
+@@ -139,7 +139,7 @@
+         case VCon{_, t} FZ{}:
+           VCon{x, t}
+         case VCon{a, t} FS{i}:
+-          VCon{a, v.set(~C, p, t, i, x)}
++          VCon{a, t}
+ 
+ # i and j are different indices, as Data (so a proof of it can be used
+ # twice): Agda's i ≢ j, decided by the indices' shapes

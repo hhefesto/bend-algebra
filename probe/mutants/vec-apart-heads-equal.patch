@@ -1,0 +1,11 @@
+--- a/Vec.bend	2026-12-15 19:24:05.131864008 -0600
++++ b/Vec.bend	2026-12-15 19:24:05.133235087 -0600
+@@ -150,7 +150,7 @@
+     case 1n+p:
+       match i j:
+         case FZ{} FZ{}:
+-          Empty
++          Unit
+         case FZ{} FS{_}:
+           Unit
+         case FS{_} FZ{}:

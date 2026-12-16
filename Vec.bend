@@ -129,6 +129,63 @@ def v.upd(~C: Data, ~r: R.CRing<C>, n: Nat, u: Vec(C, n), j: Fin(n), x: C) -> Ve
         case VCon{a, t} FS{i}:
           VCon{a, v.upd(~C, ~r, p, t, i, x)}
 
+# Agda's u [ j ]≔ x (updateAt j (const x)): the entry at j replaced by x
+def v.set(~C: Data, n: Nat, u: Vec(C, n), j: Fin(n), x: C) -> Vec(C, n):
+  match n:
+    case 0n:
+      match j:
+    case 1n+p:
+      match u j:
+        case VCon{_, t} FZ{}:
+          VCon{x, t}
+        case VCon{a, t} FS{i}:
+          VCon{a, v.set(~C, p, t, i, x)}
+
+# i and j are different indices, as Data (so a proof of it can be used
+# twice): Agda's i ≢ j, decided by the indices' shapes
+def v.apart(n: Nat, i: Fin(n), j: Fin(n)) -> Data:
+  match n:
+    case 0n:
+      match i:
+    case 1n+p:
+      match i j:
+        case FZ{} FZ{}:
+          Empty
+        case FZ{} FS{_}:
+          Unit
+        case FS{_} FZ{}:
+          Unit
+        case FS{k} FS{l}:
+          v.apart(p, k, l)
+
+# Agda's updateAt-updates: (u [ j ]≔ x) j = x
+def v.at_set_same(~C: Data, +n: Nat, +u: Vec(C, n), +j: Fin(n), +x: C) -> {v.at(C, n, v.set(~C, n, u, j, x), j) == x : C}:
+  match n:
+    case 0n:
+      match j:
+    case 1n+p:
+      match u j:
+        case VCon{+a, +t} FZ{}:
+          {==}
+        case VCon{+a, +t} FS{+i}:
+          v.at_set_same(~C, p, t, i, x)
+
+# Agda's updateAt-minimal: (u [ j ]≔ x) i = u i when i ≢ j
+def v.at_set_other(~C: Data, +n: Nat, +u: Vec(C, n), +j: Fin(n), +x: C, +i: Fin(n), ap: v.apart(n, i, j)) -> {v.at(C, n, v.set(~C, n, u, j, x), i) == v.at(C, n, u, i) : C}:
+  match n:
+    case 0n:
+      match j:
+    case 1n+p:
+      match u j i:
+        case VCon{+a, +t} FZ{} FZ{}:
+          Empty.absurd({x == a : C}, ap)
+        case VCon{+a, +t} FZ{} FS{+k}:
+          {==}
+        case VCon{+a, +t} FS{+l} FZ{}:
+          {==}
+        case VCon{+a, +t} FS{+l} FS{+k}:
+          v.at_set_other(~C, p, t, l, x, k, ap)
+
 # Scalar's sum-++: sum (f ++ g) = sum f + sum g
 def v.sum_app(~C: Data, ~r: R.CRing<C>, +m: Nat, +n: Nat, f: Vec(C, m), +g: Vec(C, n)) -> {v.sum(~C, ~r, Nat.add(m, n), v.app(~C, m, n, f, g)) == R.cr.add(~C, ~r, v.sum(~C, ~r, m, f), v.sum(~C, ~r, n, g)) : C}:
   match m:
@@ -905,6 +962,10 @@ def model.laws() -> Unit:
   h2 = v.fin_nat(2n, FS{FZ{}})
   h3 = v.fin_clamp(1n, 5n)
   h4 = v.fin_mod(2n, 7n)
+  k1 = v.set(~Unit, 2n, u, i, e)
+  k2 = v.at_set_same(~Unit, 2n, u, i, e)
+  k3 = v.at_set_other(~Unit, 2n, u, i, e, FZ{}, Unit{})
+  k4 = v.apart(2n, FZ{}, i)
   Unit{}
 
 def main() -> List<Unit>:

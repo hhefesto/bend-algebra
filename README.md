@@ -50,11 +50,14 @@ Agda's vectors are functions `Fin n → C`; a Bend closure is affine and not
 Data, so `Vec(C, n)` is n entries in a row (computed from n like Base's
 `Word(n)`), and `Fin(n)` an index below n. Propositional equality of two
 vectors is then Agda's pointwise `_≗_`. Operations: `v.at v.rep v.app v.sum
-v.neg v.upd v.add v.mul v.scale`. Lemmas: Scalar's `sum-++` (`v.sum_app`),
+v.neg v.upd v.set v.add v.mul v.scale` (`v.set` is Agda's `_[_]≔_`;
+`v.apart(n, i, j)` is `i ≢ j` as Data, so a proof of it can be used
+twice). Lemmas: Scalar's `sum-++` (`v.sum_app`),
 `sum-updateAt-+` (`v.sum_upd`), `sum-neg`, `sum-replicate-zero`,
 `∑-distrib-+`, `*-distribˡ-sum` (`v.mul_distrib_sum`); the vector group and
 scaling laws (`v.add_* v.neg_* v.scale_*`); entries of each operation
-(`v.at_rep v.at_add v.at_mul v.at_scale v.at_neg`).
+(`v.at_rep v.at_add v.at_mul v.at_scale v.at_neg`, and `v.at_set_same`,
+`v.at_set_other`: Agda's `updateAt-updates`, `updateAt-minimal`).
 
 ## Order.bend
 
@@ -147,11 +150,13 @@ source (its `packages.default`) there. From the Bend hub, see below.
   addition that multiplies, an identity matrix with zeros on its diagonal, a
   weighted inner product that adds the weight, a Schur complement that adds,
   subtraction that forgets the negation, `0 ≤ -x` from `x ≤ 0` flipped, the
-  right distributive law with a product for the sum, and a product of
-  polynomials that forgets a factor. All nine are refused, by the law they
-  break (`v.sum_app`, `v.sum_distrib`, `mx.vm_id`, `mx.dotw_comm`,
-  `bk.schur_right_inverse`, `mx.sub_def`, `co.neg_nonneg`, `sr.distr`,
-  `sv.evalP_mulMP`). `./mkmutant.sh FILE NAME 'SED'` writes a new one;
+  right distributive law with a product for the sum, a product of
+  polynomials that forgets a factor, a replacement that only reaches the
+  first entry, and two equal indices counted as apart. All eleven are
+  refused, by the law they break (`v.sum_app`, `v.sum_distrib`, `mx.vm_id`,
+  `mx.dotw_comm`, `bk.schur_right_inverse`, `mx.sub_def`, `co.neg_nonneg`,
+  `sr.distr`, `sv.evalP_mulMP`, `v.at_set_same`, `v.at_set_other`).
+  `./mkmutant.sh FILE NAME 'SED'` writes a new one;
 - `hub`: the hub's package (below), alone, under `--verdict`.
 
 **License**: MIT (`LICENSE`).
