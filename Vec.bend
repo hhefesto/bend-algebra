@@ -742,6 +742,18 @@ def v.sel(-C: Data, k: Nat, +m: Nat, J: Vec(Fin(m), k), +b: Vec(C, m)) -> Vec(C,
         case VCon{j, Js}:
           VCon{v.at(C, m, b, j), v.sel(C, q, m, Js, b)}
 
+# the entry i of a selection is the entry it selects: (b ∘ J) i = b (J i)
+def v.at_sel(-C: Data, +k: Nat, +m: Nat, +J: Vec(Fin(m), k), +b: Vec(C, m), +i: Fin(k)) -> {v.at(C, k, v.sel(C, k, m, J, b), i) == v.at(C, m, b, v.at(Fin(m), k, J, i)) : C}:
+  match k:
+    case 0n:
+      match i:
+    case 1n+q:
+      match J i:
+        case VCon{+j, +Js} FZ{}:
+          {==}
+        case VCon{+j, +Js} FS{+i2}:
+          v.at_sel(C, q, m, Js, b, i2)
+
 # suc ∘ J
 def v.fsmap(k: Nat, -m: Nat, J: Vec(Fin(m), k)) -> Vec(Fin(1n+m), k):
   match k:
@@ -751,6 +763,18 @@ def v.fsmap(k: Nat, -m: Nat, J: Vec(Fin(m), k)) -> Vec(Fin(1n+m), k):
       match J:
         case VCon{j, Js}:
           VCon{FS{j}, v.fsmap(q, m, Js)}
+
+# (suc ∘ J) j = suc (J j)
+def v.at_fsmap(+k: Nat, -m: Nat, +J: Vec(Fin(m), k), +j: Fin(k)) -> {v.at(Fin(1n+m), k, v.fsmap(k, m, J), j) == FS{v.at(Fin(m), k, J, j)} : Fin(1n+m)}:
+  match k:
+    case 0n:
+      match j:
+    case 1n+q:
+      match J j:
+        case VCon{+i, +Js} FZ{}:
+          {==}
+        case VCon{+i, +Js} FS{+j2}:
+          v.at_fsmap(q, m, Js, j2)
 
 # Agda's allFin m: 0, 1, .., m - 1
 def v.allfin(+m: Nat) -> Vec(Fin(m), m):
@@ -966,6 +990,8 @@ def model.laws() -> Unit:
   k2 = v.at_set_same(~Unit, 2n, u, i, e)
   k3 = v.at_set_other(~Unit, 2n, u, i, e, FZ{}, Unit{})
   k4 = v.apart(2n, FZ{}, i)
+  k5 = v.at_sel(Unit, 2n, 2n, VCon{i, VCon{FZ{}, VNil{}}}, u, FZ{})
+  k6 = v.at_fsmap(2n, 2n, VCon{i, VCon{FZ{}, VNil{}}}, i)
   Unit{}
 
 def main() -> List<Unit>:
