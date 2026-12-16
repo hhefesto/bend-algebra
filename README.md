@@ -163,16 +163,17 @@ source (its `packages.default`) there. From the Bend hub, see below.
 
 ## From the Bend hub
 
-Published as `hhefesto-algebra@1.0.0.0` (`0x8ce333c26df419cdb6de6d46ff894582`,
+Published as `hhefesto-algebra@1.1.0.0` (`0x9a5e0fe14565e4c7494b0375f07366df`,
 public and permanent, MIT; 2026-12-15), the package `nix build .#hub` makes
 (`checks.hub` checks it alone, under --verdict):
 
 ```python
-import hhefesto-algebra@1.0.0.0/Matrix.bend as X
+import hhefesto-algebra@1.1.0.0/Matrix.bend as X
 ```
 
 Every module is in it at the path it has here (`hub/Package.bend`, its
-entry, imports them all). Fetched from the hub into an empty `BEND_LIB`, it
+entry, imports them all). Version 1.0.0.0 (`0x8ce333c26df419cdb6de6d46ff894582`)
+has no `v.set`. Fetched from the hub into an empty `BEND_LIB`, it
 checks under Bend 2.0.39. To publish a new version, in a writable copy of
 `nix build .#hub`: `bend Package.bend --publish hhefesto-algebra@VERSION`
 (after `bend login`).
